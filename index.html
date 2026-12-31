@@ -25,12 +25,31 @@ h1{white-space:nowrap;font-size:clamp(20px,6.6vw,28px);font-weight:800;letter-sp
 h2{font-size:16px;font-weight:700;color:var(--mute);margin:16px 4px 8px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 [hidden]{display:none!important}
-#tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 16px 4px;padding:4px;background:var(--card);border-radius:14px}
+#tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:0 16px 4px;padding:4px;background:var(--card);border-radius:14px}
 #tabs button{height:46px;border-radius:11px;background:none;font-size:18px;font-weight:700;color:var(--mute)}#tabs button[aria-pressed=true]{background:var(--sun);color:var(--on-sun)}
 #rf{display:flex;align-items:center;gap:6px;height:44px;min-width:44px;justify-content:center;margin-left:auto;padding:0 10px;border-radius:12px;background:var(--card);font-size:15px;font-weight:700}
 #rf svg{width:22px;height:22px;fill:currentColor}#rf.new{background:var(--sun);color:var(--on-sun)}#rf.go svg{animation:ik .8s linear infinite}@keyframes ik{to{transform:rotate(360deg)}}
 #bansa{display:flex;gap:8px;padding:6px 16px 0}
 #bansa button{flex:1;height:44px;border-radius:12px;background:none;border:2px solid var(--line);font-size:16px;font-weight:700;color:var(--mute)}#bansa button[aria-pressed=true]{border-color:var(--sun);color:var(--ink)}
+#it{flex:1;min-height:0;overflow:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom));font-size:17px;line-height:1.45}
+.c{background:var(--card);border-radius:16px;padding:14px}.c p+p{margin-top:10px}.how{color:var(--mute);font-size:15px;margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button,.t{min-height:46px;padding:8px 14px;border-radius:12px;background:var(--line);font-size:17px;font-weight:600;text-align:left}
+.ch button small{display:block;font-size:13px;font-weight:400;color:var(--mute)}.ch button.on{background:var(--sun);color:var(--on-sun)}.ch button.on small{color:var(--on-sun)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.out{margin-top:14px}.big{font-size:24px;font-weight:700;line-height:1.25;color:var(--sun)}.tl{color:var(--ink);margin:4px 0 10px!important}
+.rw{display:flex;flex-wrap:wrap;gap:8px}.t.y{background:var(--sun);color:var(--on-sun)}.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+.q{font-size:20px;font-weight:700;margin:10px 0}.slot{min-height:62px;padding:8px;margin-bottom:12px;border:2px dashed var(--line);border-radius:12px}#wd button:disabled{opacity:.25}
+#fb{min-height:26px;margin:10px 0!important;font-weight:600}#sv{display:grid;gap:10px}.ex{font-size:19px;line-height:1.7}.ex u{color:var(--sun);text-decoration-thickness:2px}
+.vd{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font-size:15px;line-height:1.4;color:var(--mute)}.vd img{border-radius:12px;flex:none}.vd b{display:block;font-size:19px;color:var(--ink)}
+#ls{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;max-width:640px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+#lt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:var(--mute);font-size:15px}#lt .t{font-size:15px;min-height:44px}
+#v{flex:1 1 0;min-height:120px;width:100%;background:#000;object-fit:contain}
+#lp{flex:none;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+#cap{display:flex;flex-wrap:wrap;gap:6px;min-height:96px;align-content:flex-start}
+#cap button{font-size:21px;font-weight:700;min-height:44px;padding:4px 10px;border-radius:10px;background:var(--card);border-bottom:2px solid var(--line)}#cap button.now{color:var(--sun);border-color:var(--sun)}#cap button.on{background:var(--sun);color:var(--on-sun)}
+#mg{min-height:84px;margin:10px 0;padding:10px 14px;background:var(--card);border-radius:12px;font-size:16px;line-height:1.4;color:var(--mute)}#mg b{display:block;font-size:21px;color:var(--ink)}
+#lb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}#lb .t,#ls .rw .t{text-align:center;padding:8px 4px;font-size:16px}#ls .rw .t{flex:1}#ls .t[aria-pressed=true]{color:var(--sun)}
+@media (max-height:640px){#cap{min-height:50px}#cap button{font-size:18px}#mg{min-height:60px;margin:6px 0}#mg b{font-size:18px}}
 #tv{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:8px}
 #scr{aspect-ratio:16/9;width:100%;max-height:58vh;background:#000;display:grid;place-items:center;flex:none}
 #scr p{color:var(--mute);font-size:17px}#scr iframe{width:100%;height:100%;border:0;display:block}
@@ -60,9 +79,29 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:12px 16px
 <body>
 <div id="app">
   <header><h1>Pinas Live</h1><button id="rf" aria-label="I-refresh"><svg viewBox="0 0 24 24"><path d="M17.650 6.350A8 8 0 1 0 19.730 14h-2.080A6 6 0 1 1 12 6c1.660 0 3.140.690 4.220 1.780L13 11h7V4z"/></svg><span></span></button><div id="oras">Oras sa Pinas<b>--:--</b></div></header>
-  <nav id="tabs"><button id="tr" aria-pressed="true">Radyo</button><button id="tt" aria-pressed="false">TV</button></nav>
+  <nav id="tabs"><button id="tr" aria-pressed="true">Radyo</button><button id="tt" aria-pressed="false">TV</button><button id="ti" aria-pressed="false">Matuto</button></nav>
   <nav id="bansa"><button data-c="PH" aria-pressed="true">Pilipinas</button><button data-c="IT" aria-pressed="false">Italia</button></nav>
   <main id="list"></main>
+  <main id="it" hidden>
+    <h2>Manood at matuto</h2>
+    <button class="c vd" id="vo"><img src="maestra1.jpg" alt="" width="84" height="84"><span><b>La Maestra di Montagna</b>Part 1. Pindutin ang salita sa caption para malaman ang ibig sabihin.</span></button>
+    <h2>Pangungusap ngayong araw</h2>
+    <section class="c" id="dy"></section>
+    <h2>Gumawa ng pangungusap</h2>
+    <section class="c"><p class="how">Pumili ng isa sa taas at isa sa baba. Kahit anong pagsamahin mo, tama.</p>
+      <div class="ch" id="c1"></div><hr><div class="ch" id="c2"></div>
+      <div class="out" id="mk"></div></section>
+    <h2>Buuin mo</h2>
+    <section class="c"><div class="top"><span id="sc"></span><button class="t" id="sk">Iba naman</button></div>
+      <p class="q" id="qt"></p><div class="ch slot" id="an"></div><div class="ch" id="wd"></div>
+      <p id="fb" role="status"></p><div class="rw"><button class="t" id="hp">Tulungan mo ako</button><button class="t y" id="nq">Susunod</button></div></section>
+    <h2>Kapag hindi mo naintindihan</h2>
+    <section id="sv"></section>
+    <h2>Isang sikreto</h2>
+    <section class="c"><p>Sa Italian, nasa <b>dulo ng salita</b> kung sino ang gumagawa. Hindi mo na kailangang sabihin ang "ako".</p>
+      <p class="ex"><b>lavor<u>o</u></b> nagtatrabaho <b>ako</b><br><b>lavor<u>i</u></b> nagtatrabaho <b>ka</b><br><b>lavor<u>a</u></b> nagtatrabaho <b>siya</b></p>
+      <p>Magkamali ka man, maiintindihan ka pa rin nila. Mas mahalaga ang magsalita.</p></section>
+  </main>
   <main id="tv" hidden>
     <div id="scr"><p>Pumili ng channel sa ibaba.</p></div>
     <div id="tn" hidden><b></b><a target="_blank" rel="noopener">Buksan sa YouTube</a></div>
@@ -77,6 +116,16 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:12px 16px
       <button id="sl" aria-pressed="false">Sleep</button>
     </div>
   </footer>
+</div>
+<div id="ls" role="dialog" aria-label="Manood at matuto" hidden>
+  <div id="lt"><button class="t" id="lx">Isara</button><span id="ln"></span><button class="t" id="lh" aria-pressed="true">Hinto bawat linya</button></div>
+  <video id="v" playsinline preload="metadata"></video>
+  <div id="lp">
+    <div id="cap" lang="it"></div>
+    <div id="mg" role="status"></div>
+    <div id="lb"><button class="t" id="b1" aria-label="Nakaraang linya">Balik</button><button class="t" id="b2">Ulitin</button><button class="t y" id="b3">Play</button><button class="t" id="b4" aria-label="Susunod na linya">Susunod</button></div>
+    <div class="rw"><button class="t" id="b5">Buong linya sa Tagalog</button><button class="t" id="b6" aria-pressed="false">Mabagal</button></div>
+  </div>
 </div>
 <audio id="a" preload="none"></audio>
 <script>
@@ -186,13 +235,59 @@ T.forEach(([t,l,ct])=>{const h=document.createElement('h2'),g=document.createEle
 function watch(c,b){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/live_stream?channel='+c[2]+'&autoplay=1&playsinline=1';f.title=c[0]+' live';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
   $('scr').replaceChildren(f);TB.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('tn').hidden=false;$('tn').firstChild.textContent=c[0];$('tn').lastChild.href='https://www.youtube.com/channel/'+c[2]+'/live'}
 function off(){const p=document.createElement('p');p.textContent='Pumili ng channel sa ibaba.';$('scr').replaceChildren(p);$('tn').hidden=true;TB.forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed',false)})}
-function tab(tv){if(tv&&want)stop();if(!tv)off();$('tv').hidden=!tv;$('list').hidden=tv;document.querySelector('footer').hidden=tv;$('tt').setAttribute('aria-pressed',tv);$('tr').setAttribute('aria-pressed',!tv)}
+function tab(n){if(n!=='r'&&want)stop();if(n!=='tv')off();if(window.speechSynthesis)speechSynthesis.cancel();
+  $('list').hidden=document.querySelector('footer').hidden=n!=='r';$('tv').hidden=n!=='tv';$('it').hidden=n!=='it';$('bansa').hidden=n==='it';
+  [['tr','r'],['tt','tv'],['ti','it']].forEach(([b,k])=>$(b).setAttribute('aria-pressed',k===n));save('radyo_tab',n)}
 const save=(k,v)=>{try{localStorage[k]=v}catch(e){}},get=k=>{try{return localStorage[k]}catch(e){}};
 function bansa(c){SEC.forEach(([x,h,g])=>h.hidden=g.hidden=x!==c);document.querySelectorAll('#bansa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('note').textContent=c==='PH'?'Kung "Video unavailable" ang lumabas, hindi naka-live ang channel ngayon o bawal ang palabas sa bansang ito.':'Libre ang mga site na ito, pero puwedeng humingi ng libreng account ang Rai at Mediaset.';$('list').scrollTop=$('tg').scrollTop=0;save('radyo_bansa',c)}
 document.querySelectorAll('#bansa button').forEach(b=>b.onclick=()=>bansa(b.dataset.c));bansa(get('radyo_bansa')==='IT'?'IT':'PH');
-$('tt').onclick=()=>{tab(true);save('radyo_tab','tv')};$('tr').onclick=()=>{tab(false);save('radyo_tab','r')};if(get('radyo_tab')==='tv')tab(true);
+$('tt').onclick=()=>tab('tv');$('tr').onclick=()=>tab('r');$('ti').onclick=()=>tab('it');
+// ---- Italian for Tagalog speakers: no English, no grammar words
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let voice=null;function getV(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));voice=v.find(x=>/alice|federica|emma|elsa|premium|enhanced/i.test(x.name))||v[0]||null}
+getV();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=getV;
+function say(x,slow){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='it-IT';if(voice)u.voice=voice;u.rate=slow?.55:.9;speechSynthesis.speak(u)}
+function card(p,it,tl){const w=el('div','rw'),a1=el('button','t y','Pakinggan'),a2=el('button','t','Mabagal');a1.onclick=()=>say(it);a2.onclick=()=>say(it,1);w.append(a1,a2);p.replaceChildren(el('p','big',it),el('p','tl',tl),w)}
+// every start fits every ending, because all endings are infinitives
+const A=[['Vorrei','','Gusto ko sanang'],['Posso','?','Puwede ba akong'],['Devo','','Kailangan kong'],['Non posso','','Hindi ako puwedeng'],['Non voglio','','Ayaw kong'],['Può','?','Puwede po ba kayong'],['Mi piace','','Mahilig akong']];
+const Z=[['mangiare qui','kumain dito'],['prendere un caffè','magkape'],['pagare adesso','magbayad ngayon'],['andare a casa','umuwi'],['lavorare domani','magtrabaho bukas'],['fare una pausa','magpahinga sandali'],['parlare con il capo','makipag-usap sa boss'],['imparare l\'italiano','matuto ng Italian'],['pulire il tavolo','maglinis ng mesa'],['aiutare il cliente','tumulong sa customer'],['finire alle otto','matapos nang alas-otso'],['tornare domani','bumalik bukas'],['aprire la finestra','magbukas ng bintana'],['aspettare un momento','maghintay sandali']];
+let ia=0,iz=1;
+function make(){card($('mk'),A[ia][0]+' '+Z[iz][0]+(A[ia][1]||'.'),A[ia][2]+' '+Z[iz][1]+(A[ia][1]||'.'));[['c1',ia],['c2',iz]].forEach(([k,n])=>[...$(k).children].forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)}))}
+[['c1',A,2],['c2',Z,1]].forEach(([k,l,t])=>l.forEach((x,i)=>{const b=el('button','',x[0]);b.append(el('small','',x[t]));b.onclick=()=>{if(k==='c1')ia=i;else iz=i;make()};$(k).append(b)}));make();
+const Q=[['Ho fame.','Gutom ako.'],['Sono stanco oggi.','Pagod ako ngayon.'],['Vado a casa.','Uuwi na ako.'],['Non ho capito.','Hindi ko naintindihan.'],['Abito in Italia.','Nakatira ako sa Italy.'],['Lavoro in un bar.','Nagtatrabaho ako sa bar.'],['Oggi sono libero.','Libre ako ngayon.'],['Mia moglie è a casa.','Nasa bahay ang asawa ko.'],['Ci vediamo domani.','Magkita tayo bukas.'],['Il tavolo è pronto.','Handa na po ang mesa.'],
+['Vuole il conto?','Gusto na po ba ninyo ng bill?'],['Paga con la carta?','Card po ba ang bayad?'],['Cosa desidera da bere?','Ano po ang gusto ninyong inumin?'],['Vuole un caffè o un tè?','Gusto po ba ninyo ng kape o tsaa?'],['Mi dispiace, è finito.','Pasensya na po, ubos na.'],['Sono otto euro e cinquanta.','Walong euro at singkuwenta po.'],['Il bagno è a destra.','Nasa kanan po ang banyo.'],['Mi dai una mano?','Matutulungan mo ba ako?'],['A che ora finisci?','Anong oras ka matatapos?'],['Che cosa devo fare?','Ano ang dapat kong gawin?'],
+['Domani lavoro di mattina.','May trabaho ako bukas ng umaga.'],['Dove metto questa scatola?','Saan ko ilalagay ang kahong ito?'],['Ho già pulito il tavolo.','Nalinis ko na ang mesa.'],['Ieri ho lavorato tanto.','Marami akong trinabaho kahapon.'],['Arrivo tra cinque minuti.','Darating ako sa loob ng limang minuto.'],['Non parlo bene, ma ci provo.','Hindi ako magaling magsalita, pero sinusubukan ko.']];
+card($('dy'),...Q[Math.floor((Date.now()/36e5+1)/24)%Q.length]);
+let qi=Math.max(0,+get('it_q')||0)%Q.length,ok=+get('it_ok')||0,ans=[],done=false;
+const words=()=>Q[qi][0].replace(/[.?]$/,'').split(' '),mix=l=>{const m=l.map((w,i)=>[w,i]);do m.sort(()=>Math.random()-.5);while(l.length>1&&m.every((x,i)=>x[0]===l[i]));return m};
+function ask(){ans=[];done=false;$('qt').textContent=Q[qi][1];$('fb').textContent='';$('nq').hidden=true;$('hp').hidden=false;$('sc').textContent='Nabuo mo na: '+ok;$('wd').replaceChildren(...mix(words()).map(([w])=>{const b=el('button','',w.toLowerCase());b.dataset.w=w;b.onclick=()=>add(b);return b}));$('an').replaceChildren()}
+function add(b){if(done||b.disabled)return;b.disabled=true;ans.push(b);const x=el('button','',b.textContent);x.onclick=()=>{if(done)return;ans=ans.filter(y=>y!==b);b.disabled=false;x.remove();$('fb').textContent=''};$('an').append(x);
+  if(ans.length===words().length){if(ans.map(y=>y.dataset.w).join(' ')===words().join(' ')){done=true;ok++;save('it_ok',ok);$('sc').textContent='Nabuo mo na: '+ok;$('fb').textContent='Tama! '+Q[qi][0];$('nq').hidden=false;$('hp').hidden=true;say(Q[qi][0])}else $('fb').textContent='Malapit na. Pindutin ang salitang gusto mong ibalik.'}}
+$('hp').onclick=()=>{const w=words();let n=0;while(n<ans.length&&ans[n].dataset.w===w[n])n++;[...$('an').children].slice(n).forEach(x=>x.click());const b=[...$('wd').children].find(y=>!y.disabled&&y.dataset.w===w[n]);if(b)add(b)};
+const nextQ=()=>{qi=(qi+1)%Q.length;save('it_q',qi);ask()};$('nq').onclick=$('sk').onclick=nextQ;ask();
+[['Può ripetere, per favore?','Puwede po bang ulitin ninyo?'],['Più piano, per favore.','Dahan-dahan lang po.'],['Sto imparando l\'italiano.','Nag-aaral pa lang ako ng Italian.'],['Come si dice in italiano?','Paano ito sabihin sa Italian?']].forEach(x=>{const c=el('div','c');card(c,...x);$('sv').append(c)});
+// watch and learn: [start, end, Tagalog, English, [[word, time, Tagalog, English, everyday form]]]
+const K=[[0.0,3.14,"Sa Pian di Neve, tuwing umaga, may tumutunog na kampana.","In Pian di Neve, a bell rings every morning.",[["A",0.0,"sa","in"],["Pian di Neve,",0.32,"pangalan ng baryo","name of the village"],["ogni",1.08,"tuwing, bawat","every"],["mattina,",1.22,"umaga","morning"],["suona",2.16,"tumutunog","rings"],["una",2.24,"isa","a, one"],["campana.",2.44,"kampana","bell"]]],[3.52,4.84,"Para sa iisang bata.","For just one child.",[["Per",3.52,"para sa","for"],["un solo",3.7,"iisa lang","only one"],["bambino.",4.1,"batang lalaki","child, boy"]]],[5.18,8.0,"Noon, apatnapung bata ang nagtatawanan dito.","Once, forty children used to laugh here.",[["Un tempo,",5.18,"noon, dati","once, in the past"],["qui",6.14,"dito","here"],["ridevano",6.26,"nagtatawanan sila noon","they used to laugh"],["quaranta",6.72,"apatnapu (40)","forty"],["bambini.",7.16,"mga bata","children"]]],[8.22,9.7,"Ngayon, isa na lang ang natira.","Today, only one is left.",[["Oggi,",8.22,"ngayon","today"],["ne resta",8.9,"may natitira","there remains"],["uno.",9.4,"isa","one"]]],[10.58,13.74,"\"Hindi eskuwelahan ang isang bata,\" sabi ng mayor.","\"One child is not a school,\" said the mayor.",[["Un",10.58,"isa","one, a"],["bambino",10.82,"batang lalaki","child, boy"],["non è",11.44,"hindi","is not"],["una",11.8,"isa","a"],["scuola,",12.06,"eskuwelahan","school"],["disse",12.86,"sinabi niya","said","ha detto"],["il sindaco.",13.02,"ang mayor","the mayor"]]],[14.34,15.86,"\"Sa katapusan ng taon, magsasara tayo.\"","\"At the end of the year, we close.\"",[["A fine anno,",14.34,"sa katapusan ng taon","at the end of the year"],["chiudiamo.",15.34,"magsasara tayo","we close"]]],[16.66,18.4,"Pero tumayo ang gurong si Elena.","But the teacher Elena stood up.",[["Ma",16.66,"pero","but"],["la maestra",16.86,"ang guro (babae)","the teacher"],["Elena",17.46,"pangalan ng guro","the teacher's name"],["si alzò.",17.72,"tumayo siya","she stood up","si è alzata"]]],[19.08,21.6,"\"Ang isang bata, eskuwelahan na mismo.\"","\"One child is exactly a school.\"",[["Un",19.08,"isa","one, a"],["bambino",19.32,"batang lalaki","child, boy"],["è",19.82,"ay","is"],["esattamente",20.1,"eksakto, mismo","exactly"],["una",20.9,"isa","a"],["scuola.",21.24,"eskuwelahan","school"]]],[22.52,27.82,"Habang nag-aaway ang matatanda, gumuguhit si Marco ng baryong puno ng mga bata.","While the adults argued, Marco was drawing a village full of children.",[["Mentre",22.52,"habang","while"],["gli adulti",22.76,"ang matatanda","the adults"],["litigavano,",23.24,"nag-aaway sila noon","they were arguing"],["Marco",24.36,"pangalan ng bata","the boy's name"],["disegnava",24.52,"gumuguhit siya noon","he was drawing"],["un paese",25.86,"isang baryo o bayan","a village"],["pieno di",26.46,"puno ng","full of"],["bambini.",26.9,"mga bata","children"]]],[27.82,30.08,"Noong gabing iyon, bumulong ang tatay niya.","That evening, his father whispered.",[["Quella",27.82,"iyon, noong","that"],["sera,",28.32,"gabi (maaga pa)","evening"],["suo padre",28.6,"tatay niya","his father"],["sussurrò.",28.98,"bumulong siya","he whispered","ha sussurrato"]]],[30.46,31.9,"\"Baka lumipat tayo sa Bolzano.\"","\"Maybe we will go to Bolzano.\"",[["Forse",30.46,"baka, siguro","maybe"],["andremo",30.74,"pupunta tayo","we will go"],["a",31.04,"sa","to"],["Bolzano.",31.22,"lungsod sa hilaga ng Italy","a city in northern Italy"]]],[32.32,33.76,"\"Wala na para sa kanya dito.\"","\"There is nothing left for him here.\"",[["Qui",32.32,"dito","here"],["non c'è più",32.46,"wala na","there is no more"],["niente",32.96,"wala, kahit ano","nothing"],["per lui.",33.28,"para sa kanya (lalaki)","for him"]]],[34.62,35.42,"At sumagot siya.","And she answered.",[["E",34.62,"at","and"],["lei",34.76,"siya (babae)","she"],["rispose.",34.94,"sumagot siya","answered","ha risposto"]]],[36.04,36.54,"\"Isang taon.\"","\"One year.\"",[["Un anno.",36.04,"isang taon","one year"]]],[37.1,38.1,"\"Bigyan mo lang ako ng isang taon.\"","\"Give me just one year.\"",[["Dammi",37.1,"bigyan mo ako","give me"],["solo",37.4,"lang","only, just"],["un anno.",37.56,"isang taon","one year"]]],[38.94,41.94,"Noong gabing iyon, iniwan ni Marco ang drawing niya sa mesa ng guro.","That night, Marco left his drawing on the teacher's desk.",[["Quella",38.94,"iyon, noong","that"],["notte,",39.12,"gabi (malalim na)","night"],["Marco",39.86,"pangalan ng bata","the boy's name"],["lasciò",39.98,"iniwan niya","he left","ha lasciato"],["il suo",40.4,"ang kanyang","his"],["disegno",40.66,"drawing","drawing"],["sulla",41.06,"sa ibabaw ng","on the"],["cattedra.",41.28,"mesa ng guro","teacher's desk"]]],[42.52,44.14,"At sa ilalim, isang tanong.","And below it, a question.",[["E",42.52,"at","and"],["sotto,",42.68,"sa ilalim","below"],["una",43.42,"isa","a"],["domanda.",43.48,"tanong","question"]]],[44.8,45.74,"\"Kailan sila babalik?\"","\"When will they come back?\"",[["Quando",44.8,"kailan","when"],["torneranno?",45.02,"babalik sila","they will come back"]]],[46.76,49.6,"Tiningnan ni Elena ang bakanteng lambak, at nagsimula siyang umasa.","Elena looked at the empty valley, and began to hope.",[["Elena",46.76,"pangalan ng guro","the teacher's name"],["guardò",47.0,"tiningnan niya","she looked at","ha guardato"],["la valle",47.44,"ang lambak","the valley"],["vuota,",47.76,"bakante, walang laman","empty"],["e",48.38,"at","and"],["cominciò a",48.64,"nagsimulang","began to","ha cominciato a"],["sperare.",49.18,"umasa","to hope"]]]];
+const vd=$('v');let li=0,hold=true,raf=0;
+function mean(t,b,e){const p=[el('b','',t),document.createTextNode(b)];if(e)p.push(el('br'),document.createTextNode(e));$('mg').replaceChildren(...p)}
+function line(i,quiet){li=i;const l=K[i];$('ln').textContent=(i+1)+' / '+K.length;$('cap').replaceChildren(...l[4].map((w,n)=>{const b=el('button','',w[0]);b.onclick=()=>{vd.pause();[...$('cap').children].forEach(x=>x.classList.toggle('on',x===b));const c=w[0].replace(/[.,?]$/,'');mean(w[2],'English: '+w[3],w[4]?'Pang-kuwento ang "'+c+'". Sa usapan: '+w[4]:'');say(c,1)};return b}));if(!quiet)mean('Pindutin ang salita','Lalabas dito ang ibig sabihin.')}
+function run(){cancelAnimationFrame(raf);if(vd.paused)return;const t=vd.currentTime,l=K[li],nx=K[li+1];
+  if(hold&&t>=Math.min(l[1]+.25,nx?nx[0]-.02:99)){vd.pause();if(!nx)vd.currentTime=l[0];mean(l[2],l[3]);return}
+  if(!hold&&nx&&t>=nx[0]-.05)line(li+1);
+  const w=K[li][4];let n=-1;w.forEach((x,i)=>{if(vd.currentTime>=x[1]-.05)n=i});[...$('cap').children].forEach((b,i)=>b.classList.toggle('now',i===n));raf=requestAnimationFrame(run)}
+function go(i){if(!vd.src)return;if(window.speechSynthesis)speechSynthesis.cancel();i=Math.max(0,Math.min(K.length-1,i));line(i);vd.currentTime=K[i][0];vd.play().catch(()=>{});save('it_line',i)}
+vd.onplay=()=>{$('b3').textContent='Hinto';run()};vd.onpause=()=>$('b3').textContent='Play';vd.onerror=()=>mean('Hindi ma-load ang video','Tingnan ang internet, tapos buksan ulit.');
+$('b1').onclick=()=>go(li-1);$('b2').onclick=()=>go(li);$('b4').onclick=()=>go(li+1);
+$('b3').onclick=()=>{if(!vd.src)return;if(!vd.paused)return vd.pause();const l=K[li];if(vd.currentTime>=l[1]-.05&&li<K.length-1)go(li+1);else if(vd.currentTime<l[0]-.1||vd.currentTime>=l[1]-.05)go(li);else vd.play().catch(()=>{})};
+$('b5').onclick=()=>{vd.pause();mean(K[li][2],K[li][3])};
+$('b6').onclick=()=>{const on=vd.playbackRate===1;vd.defaultPlaybackRate=vd.playbackRate=on?.7:1;$('b6').setAttribute('aria-pressed',on)};
+$('lh').onclick=()=>{hold=!hold;$('lh').setAttribute('aria-pressed',hold);$('lh').textContent=hold?'Hinto bawat linya':'Tuloy-tuloy'};
+// the whole file is loaded first, so jumping between lines always works
+$('vo').onclick=async()=>{$('ls').hidden=false;line(Math.min(K.length-1,+get('it_line')||0));if(!vd.src){mean('Naglo-load ang video...','Mga 4 MB, isang beses lang.');try{const f=await fetch('maestra1.mp4');if(!f.ok)throw 0;vd.src=URL.createObjectURL(await f.blob());await new Promise((y,n)=>{vd.addEventListener('loadedmetadata',y,{once:true});vd.addEventListener('error',n,{once:true})})}catch(e){vd.removeAttribute('src');return mean('Hindi ma-load ang video','Tingnan ang internet, isara, tapos buksan ulit.')}line(li)}vd.currentTime=K[li][0]};
+$('lx').onclick=()=>{vd.pause();$('ls').hidden=true};
+if(['tv','it'].includes(get('radyo_tab')))tab(get('radyo_tab'));
 // refresh: compare this page with the newest one online; the button lights up when they differ
-const V='2',newest=()=>fetch('./?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>(t.match(/const V='(\d+)'/)||[])[1]);
+const V='3',newest=()=>fetch('./?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>(t.match(/const V='(\d+)'/)||[])[1]);
 let last=0;
 function check(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();newest().then(v=>{if(v&&v!==V){$('rf').className='new';$('rf').lastChild.textContent='Update'}}).catch(()=>{})}
 $('rf').onclick=async()=>{const b=$('rf'),t=b.lastChild;b.className='go';t.textContent='';try{const v=await newest();if(!v)throw 0;await fetch('./',{cache:'reload'});location.reload()}catch(e){b.className='';t.textContent='Offline';setTimeout(()=>t.textContent='',2500)}};
