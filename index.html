@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pinas Live - Radyo at TV</title>
+<meta name="theme-color" content="#0f1b33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pinas Live">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{--bg:#0f1b33;--card:#1b2b4d;--line:#2c4070;--ink:#f7f4ea;--mute:#a9b6d3;--sun:#ffc93c;--on-sun:#2b1d00;--red:#ff6b5e}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+#app{height:100vh;height:100dvh;max-width:640px;margin:0 auto;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
+#oras{text-align:right;color:var(--mute);font-size:14px;line-height:1.3}
+#oras b{display:block;color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+#list{flex:1;min-height:0;overflow:auto;padding:0 12px 16px;-webkit-overflow-scrolling:touch}
+h2{font-size:16px;font-weight:700;color:var(--mute);margin:16px 4px 8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[hidden]{display:none!important}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 16px 4px;padding:4px;background:var(--card);border-radius:14px}
+#tabs button{height:46px;border-radius:11px;background:none;font-size:18px;font-weight:700;color:var(--mute)}#tabs button[aria-pressed=true]{background:var(--sun);color:var(--on-sun)}
+#tv{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:8px}
+#scr{aspect-ratio:16/9;width:100%;max-height:58vh;background:#000;display:grid;place-items:center;flex:none}
+#scr p{color:var(--mute);font-size:17px}#scr iframe{width:100%;height:100%;border:0;display:block}
+#tn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px 0;font-size:18px}
+#tn a{color:var(--sun);font-size:16px;font-weight:600;padding:10px 0;white-space:nowrap}
+#tg{flex:1;min-height:0;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
+#note{color:var(--mute);font-size:15px;line-height:1.45;padding:16px 4px 0}
+button{border:0;font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.s{background:var(--card);border-radius:16px;min-height:84px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+a.s{color:inherit;text-decoration:none}.s b{font-size:19px;line-height:1.15;overflow-wrap:anywhere}.s small{font-size:14px;color:var(--mute)}
+.s.on{background:var(--sun);color:var(--on-sun)}.s.on small{color:var(--on-sun)}
+.s:active,footer button:active{filter:brightness(1.15);transform:scale(.98)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#now{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:28px}
+#nm{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#st{font-size:15px;color:var(--mute);white-space:nowrap}#st.live{color:var(--sun)}#st.bad{color:var(--red)}
+#ctl{display:grid;grid-template-columns:1fr 1.7fr 1fr 1.3fr;gap:10px}
+#ctl button{height:64px;border-radius:16px;background:var(--line);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+#ctl svg{width:28px;height:28px;fill:currentColor}
+#pl{background:var(--sun)!important;color:var(--on-sun)}#sl[aria-pressed=true]{color:var(--sun)}
+@media (min-width:560px){.g{grid-template-columns:1fr 1fr 1fr}}
+@media (max-height:480px){.s{min-height:60px}#ctl button{height:46px}#now{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){.s:active,footer button:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>Pinas Live</h1><div id="oras">Oras sa Pinas<b>--:--</b></div></header>
+  <nav id="tabs"><button id="tr" aria-pressed="true">Radyo</button><button id="tt" aria-pressed="false">TV</button></nav>
+  <main id="list"></main>
+  <main id="tv" hidden>
+    <div id="scr"><p>Pumili ng channel sa ibaba.</p></div>
+    <div id="tn" hidden><b></b><a target="_blank" rel="noopener">Buksan sa YouTube</a></div>
+    <div id="tg"></div>
+  </main>
+  <footer>
+    <div id="now"><span id="nm"></span><span id="st" role="status"></span></div>
+    <div id="ctl">
+      <button id="pv" aria-label="Nakaraang istasyon"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button id="pl"></button>
+      <button id="nx" aria-label="Susunod na istasyon"><svg viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM4 5l10.500 7L4 19z"/></svg></button>
+      <button id="sl" aria-pressed="false">Sleep</button>
+    </div>
+  </footer>
+</div>
+<audio id="a" preload="none"></audio>
+<script>
+const $=i=>document.getElementById(i);
+const G=[
+ ['Musika sa FM',[
+  ['Love Radio','90.7 Manila','https://azura.loveradio.com.ph/listen/love_radio_manila/radio.mp3'],
+  ['Easy Rock','96.3 Manila','https://azura.easyrock.com.ph/listen/easy_rock_manila/radio.mp3'],
+  ['MOR','Musika at usapan','https://playerservices.streamtheworld.com/api/livestream-redirect/MORFM_S01AAC.aac']]],
+ ['OPM',[
+  ['OPM Kaibigan','Mga sikat na OPM','https://listen.streamaudio.co/proxy/kaibiganradio/kaibigan'],
+  ['90s Pinoy Alternative','Banda noong 90s','https://cast3.my-control-panel.com/proxy/ronald/stream'],
+  ['Jeepney Pinoy','Pop, rock, acoustic','https://usa5.fastcast4u.com/proxy/mcbnjpr?mp=/1'],
+  ['OPM Radio 105.5','Bagong OPM','https://listen.streamaudio.co/proxy/kaibiganradio/opm'],
+  ['Sayaw Pinoy','Pansayaw na mix','https://cast3.asurahosting.com/proxy/idmzsayawpinoy/stream']]],
+ ['Balita at usapan',[
+  ['DZRH','Balita, Manila','https://azura.dzrh.com.ph/listen/dzrh_manila/radio.mp3'],
+  ['Radyo 630','Dating DZMM','https://us1.amfmph.com:8852/live'],
+  ['True FM','Balita ng TV5','https://radio.tv5.com.ph/truefm/audio.stream/playlist.m3u8'],
+  ['RMN Cebu','Bisaya, medyo mahina','https://de3.amfmph.com/ssl/rmncebu?mp=%2Fstream']]],
+ ['Pamasko',[['Christmas Radio','Mga awiting Pasko','https://us1.amfmph.com/ssl/christmasradio?mp=/stream']]]
+];
+// official YouTube channels only; the embed always opens whatever that channel has live
+const T=[
+ ['Mga channel',[
+  ['GMA','Kapuso Stream','UCKL5hAuzgFQsyrsQKgU0Qng'],
+  ['ABS-CBN','Kapamilya Online Live','UCstEtN0pgOmCf02EdXsGChw'],
+  ['TV5','Kapatid Livestream','UCiFx0kZFjR29u0uJxTSq5MQ']]],
+ ['Balita',[
+  ['ANC','Balita sa English','UCvi6hEzLM-Z_unKPSuuzKvg'],
+  ['DZRH TV','Balita at usapan','UCcTiBX8js_djhSSlmJRI99A'],
+  ['NET25','Hindi laging naka-live','UC5IF8NlxMW1GkEUUqWJJBIw']]],
+ // these do not play inside other pages, so they open in YouTube
+ ['Bubukas sa YouTube',[
+  ['GMA News ↗','Dobol B at 24 Oras','UCqYw-CTd1dU2yGI71sEyqNw',1],
+  ['UNTV ↗','Balita at serbisyo','UC3XaG-7UVi2vD8ZZEMNnnpw',1],
+  ['PTV ↗','Hindi laging naka-live','UCJCUbMaY593_4SN1QPG7NFQ',1]]]
+];
+const S=G.flatMap(g=>g[1]),a=$('a'),B=[];
+let cur=0,want=false,tries=0,rt=0,wd=0,end=0;
+try{const n=S.findIndex(s=>s[0]===localStorage.radyo_last);if(n>=0)cur=n}catch(e){}
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',STOP='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+G.forEach(([t,l])=>{const h=document.createElement('h2'),g=document.createElement('div');h.textContent=t;g.className='g';
+  l.forEach(s=>{const i=S.indexOf(s),b=document.createElement('button'),n=document.createElement('b'),m=document.createElement('small');b.className='s';n.textContent=s[0];m.textContent=s[1];b.append(n,m);
+    b.onclick=()=>want&&i===cur?stop():play(i);B[i]=b;g.append(b)});$('list').append(h,g)});
+function st(x,c){$('st').textContent=x;$('st').className=c||''}
+function draw(){B.forEach((b,i)=>{const on=want&&i===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('nm').textContent=S[cur][0];$('pl').innerHTML=want?STOP:PLAY;$('pl').setAttribute('aria-label',want?'Ihinto':'Patugtugin')}
+function load(){clearTimeout(rt);clearTimeout(wd);st('Kumokonekta...');a.src=S[cur][2];const p=a.play();
+  if(p)p.catch(e=>{if(e.name==='NotAllowedError'){want=false;st('Pindutin ang play');draw()}});
+  wd=setTimeout(()=>{if(want&&$('st').className!=='live')again()},15000)}
+function play(i){cur=i;want=true;tries=0;try{localStorage.radyo_last=S[i][0]}catch(e){}draw();media();load()}
+// a live stream can drop: try again three times before giving up
+function again(){if(!want)return;clearTimeout(rt);clearTimeout(wd);if(!navigator.onLine||++tries>3){want=false;kill();draw();st(navigator.onLine?'Hindi makakonekta ngayon':'Walang internet','bad');return}st('Sinusubukan ulit...');rt=setTimeout(load,1500*tries)}
+function kill(){clearTimeout(rt);clearTimeout(wd);a.pause();a.removeAttribute('src');a.load()} // also stops using data
+function stop(m){want=false;kill();draw();st(m||'Nakahinto');if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused'}
+function step(d){play((cur+d+S.length)%S.length)}
+a.onplaying=()=>{if(!want)return;tries=0;clearTimeout(wd);st('● Live','live');if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing'};
+a.onwaiting=()=>{if(want){st('Naglo-load...');clearTimeout(wd);wd=setTimeout(()=>{if(want&&$('st').className!=='live')again()},15000)}};
+a.onerror=()=>{if(want&&a.getAttribute('src'))again()};a.onended=()=>again();
+a.onpause=()=>{if(want&&a.getAttribute('src')&&!a.ended&&!a.error)setTimeout(()=>{if(want&&a.paused&&$('st').className==='live'){want=false;draw();st('Nakahinto')}},300)}; // e.g. a phone call
+function media(){if(!('mediaSession'in navigator))return;const m=navigator.mediaSession;try{m.metadata=new MediaMetadata({title:S[cur][0],artist:S[cur][1],album:'Radyo at TV Pinas',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+  m.setActionHandler('play',()=>play(cur));m.setActionHandler('pause',()=>{want=false;a.pause();draw();st('Nakahinto')});m.setActionHandler('previoustrack',()=>step(-1));m.setActionHandler('nexttrack',()=>step(1))}catch(e){}}
+$('pl').onclick=()=>want?stop():play(cur);$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+// sleep timer: each tap goes 15, 30, 60, off
+const M=[0,15,30,60];let mi=0;
+$('sl').onclick=()=>{mi=(mi+1)%M.length;end=M[mi]?Date.now()+M[mi]*6e4:0;tick()};
+function tick(){if(end&&Date.now()>=end){end=0;mi=0;if(want)stop('Tulog na, magandang gabi')}
+  const l=Math.ceil((end-Date.now())/6e4);$('sl').textContent=end?l+' min':'Sleep';$('sl').setAttribute('aria-pressed',!!end);$('sl').setAttribute('aria-label',end?'Sleep timer, '+l+' minuto na lang':'Sleep timer, nakapatay');
+  $('oras').lastChild.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit'})}
+setInterval(tick,1000);a.ontimeupdate=()=>{if(end&&Date.now()>=end)tick()};
+const TB=[];
+T.forEach(([t,l])=>{const h=document.createElement('h2'),g=document.createElement('div');h.textContent=t;g.className='g';
+  l.forEach(c=>{const b=document.createElement(c[3]?'a':'button'),n=document.createElement('b'),m=document.createElement('small');b.className='s';n.textContent=c[0];m.textContent=c[1];b.append(n,m);if(c[3]){b.href='https://www.youtube.com/channel/'+c[2]+'/live';b.target='_blank';b.rel='noopener'}else{b.onclick=()=>watch(c,b);TB.push(b)}g.append(b)});$('tg').append(h,g)});
+{const p=document.createElement('p');p.id='note';p.textContent='Kung "Video unavailable" ang lumabas, hindi naka-live ang channel ngayon o bawal ang palabas sa bansang ito.';$('tg').append(p)}
+function watch(c,b){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/live_stream?channel='+c[2]+'&autoplay=1&playsinline=1';f.title=c[0]+' live';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+  $('scr').replaceChildren(f);TB.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('tn').hidden=false;$('tn').firstChild.textContent=c[0];$('tn').lastChild.href='https://www.youtube.com/channel/'+c[2]+'/live'}
+function off(){const p=document.createElement('p');p.textContent='Pumili ng channel sa ibaba.';$('scr').replaceChildren(p);$('tn').hidden=true;TB.forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed',false)})}
+function tab(tv){if(tv&&want)stop();if(!tv)off();$('tv').hidden=!tv;$('list').hidden=tv;document.querySelector('footer').hidden=tv;$('tt').setAttribute('aria-pressed',tv);$('tr').setAttribute('aria-pressed',!tv)}
+$('tt').onclick=()=>tab(true);$('tr').onclick=()=>tab(false);
+draw();st('Pumili ng istasyon');tick();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
